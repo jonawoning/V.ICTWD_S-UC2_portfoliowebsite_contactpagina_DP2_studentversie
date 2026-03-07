@@ -6,41 +6,78 @@
 
 <h1>Contact</h1>
 
-<form asp-action="Index" method="post">
+<form asp-action="Index" method="post" aria-labelledby="contactHeading">
     @Html.AntiForgeryToken()
 
-    <div class="hp">
+    <h2 id="contactHeading" class="visually-hidden">Contactformulier</h2>
+
+    <div class="hp" aria-hidden="true">
         <label asp-for="Website">Laat dit veld leeg</label>
-        <input asp-for="Website" />
+        <input asp-for="Website" tabindex="-1" autocomplete="off" />
     </div>
 
-    <div>
-        <label asp-for="Name"></label>
-        <input asp-for="Name" placeholder="Naam" />
-        <span asp-validation-for="Name" class="error"></span>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name"
+               class="form-control"
+               placeholder="Naam"
+               aria-required="true"
+               aria-describedby="nameError" />
+
+        <span asp-validation-for="Name"
+              id="nameError"
+              class="error"
+              role="alert"></span>
     </div>
 
-    <div>
-        <label asp-for="Email"></label>
-        <input asp-for="Email" placeholder="naam@domein.nl" />
-        <span asp-validation-for="Email" class="error"></span>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email"
+               class="form-control"
+               placeholder="naam@domein.nl"
+               aria-required="true"
+               aria-describedby="emailError" />
+
+        <span asp-validation-for="Email"
+              id="emailError"
+              class="error"
+              role="alert"></span>
     </div>
 
-    <div>
-        <label asp-for="Subject"></label>
-        <input asp-for="Subject" placeholder="Onderwerp" />
-        <span asp-validation-for="Subject" class="error"></span>
+    <div class="mb-3">
+        <label asp-for="Subject" class="form-label"></label>
+        <input asp-for="Subject"
+               class="form-control"
+               placeholder="Onderwerp"
+               aria-describedby="subjectError" />
+
+        <span asp-validation-for="Subject"
+              id="subjectError"
+              class="error"
+              role="alert"></span>
     </div>
 
-    <div>
-        <label asp-for="Message"></label>
-        <textarea asp-for="Message" rows="5"></textarea>
-        <span asp-validation-for="Message" class="error"></span>
+    <div class="mb-3">
+        <label asp-for="Message" class="form-label"></label>
+        <textarea asp-for="Message"
+                  class="form-control"
+                  rows="5"
+                  aria-required="true"
+                  aria-describedby="messageError"></textarea>
+
+        <span asp-validation-for="Message"
+              id="messageError"
+              class="error"
+              role="alert"></span>
     </div>
 
-    <div asp-validation-summary="All" class="error"></div>
+    <!-- errors -->
+    <div asp-validation-summary="ModelOnly"
+         class="error"
+         role="alert"
+         aria-live="assertive"></div>
 
-    <button type="submit" class="send-button">
+    <button type="submit" class="btn btn-primary">
         Versturen
     </button>
 </form>
