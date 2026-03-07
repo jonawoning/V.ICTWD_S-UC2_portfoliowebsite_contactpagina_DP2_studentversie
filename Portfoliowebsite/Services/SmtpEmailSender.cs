@@ -7,16 +7,16 @@ namespace Portfoliowebsite.Services
     {
         public async Task SendAsync(string Name, string Email, string Subject, string Message)
         {
-            var smtp = new SmtpClient("smtp.mailtrap.io", 2525)
+            var smtp = new SmtpClient("sandbox.smtp.mailtrap.io", 2525)
             {
                 EnableSsl = false,
-                Credentials = new NetworkCredential("", "") // TODO: vervang met je eigen mailtrap credentials
+                Credentials = new NetworkCredential("41e6b34558bb1c", "b9a020da9bd6b0") // TODO: vervang met je eigen mailtrap credentials
             };
 
             var mail = new MailMessage();
-            mail.From = new MailAddress("noreply@example.com", "Website");
+            mail.From = new MailAddress("contact@optistyle.nl", "OptiStyle");
 
-            mail.To.Add("contact@example.com");
+            mail.To.Add("jonawoningyt@gmail.com");
 
             mail.Subject = $"Contact: {Subject}";
             mail.Body = $"Naam: {Name}\nEmail: {Email}\nBericht:\n{Message}";

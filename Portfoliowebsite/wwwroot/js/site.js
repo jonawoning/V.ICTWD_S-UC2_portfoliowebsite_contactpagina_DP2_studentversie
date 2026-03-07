@@ -1,8 +1,4 @@
-﻿function naiveEmailCheck(email) {
-    return /@/.test(email);
-}
-
-function setupValidation() {
+﻿function setupValidation() {
     const form = document.getElementById('contactForm');
     const hp = document.getElementById('website');
     const email = document.getElementById('Email');
@@ -11,9 +7,8 @@ function setupValidation() {
     const status = document.getElementById('liveStatus');
 
 
-    const echo = (id, value) => {
-        document.getElementById(id).innerHTML = `\n <span>Probleem met: ${value}</span>\n `;
-    };
+    document.getElementById(id).textContent =
+        `Probleem met: ${value}`;
 
     [email, name, msg].forEach(el => {
         el.addEventListener('input', () => {

@@ -4,20 +4,20 @@ namespace Portfoliowebsite.Models
 {
     public class ContactForm
     {
-        [Required]
-        [MinLength(2)]
+        [Required(ErrorMessage = "Naam is verplicht")]
+        [MinLength(2, ErrorMessage = "Naam moet minimaal 2 tekens bevatten")]
         public string Name { get; set; }
 
-        [Required]
-        [EmailAddress]
+        [Required(ErrorMessage = "Email is verplicht")]
+        [EmailAddress(ErrorMessage = "Ongeldig email adres")]
         public string Email { get; set; }
 
         public string Subject { get; set; }
 
-        [Required]
-        [MinLength(5)]
+        [Required(ErrorMessage = "Bericht is verplicht")]
+        [MinLength(5, ErrorMessage = "Bericht moet minimaal 5 tekens bevatten")]
         public string Message { get; set; }
 
-        public string Website { get; set; } // honeypot
+        public string? Website { get; set; } // honeypot
     }
 }

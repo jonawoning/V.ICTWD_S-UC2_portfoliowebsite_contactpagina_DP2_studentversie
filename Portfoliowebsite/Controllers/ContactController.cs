@@ -6,21 +6,32 @@ namespace Portfoliowebsite.Controllers
 {
     public class ContactController : Controller
     {
-
         private readonly IEmailSender _email;
-        public ContactController(IEmailSender email) => _email = email;
 
-        public IActionResult Index() => View();
+        public ContactController(IEmailSender email)
+        {
+            _email = email;
+        }
+
+        public IActionResult Index()
+        {
+            return View();
+        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(ContactForm model)
         {
             if (!ModelState.IsValid)
+            {
                 return View(model);
+            }
 
             if (!string.IsNullOrEmpty(model.Website))
-                return BadRequest("Spam detected");
+            {
+                ModelState.AddModelError("", "Spam gedetecteerd.");
+                return View(model);
+            }
 
             await _email.SendAsync(model.Name, model.Email, model.Subject, model.Message);
 
