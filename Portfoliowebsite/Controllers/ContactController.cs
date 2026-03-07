@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Portfoliowebsite.Models;
 using Portfoliowebsite.Services;
 
 namespace Portfoliowebsite.Controllers
@@ -12,13 +13,20 @@ namespace Portfoliowebsite.Controllers
         public IActionResult Index() => View();
 
         [HttpPost]
-        public async Task<IActionResult> Index(string Name, string Email, string Subject, string Message)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Index(ContactForm model)
         {
-            await _email.SendAsync(Name, Email, Subject, Message);
+            if (!ModelState.IsValid)
+                return View(model);
 
-            TempData["ThanksName"] = Name;
-            TempData["ThanksEmail"] = Email;
-            TempData["ThanksMessage"] = Message;
+            if (!string.IsNullOrEmpty(model.Website))
+                return BadRequest("Spam detected");
+
+            await _email.SendAsync(model.Name, model.Email, model.Subject, model.Message);
+
+            TempData["ThanksName"] = model.Name;
+            TempData["ThanksEmail"] = model.Email;
+            TempData["ThanksMessage"] = model.Message;
 
             return RedirectToAction(nameof(Thanks));
         }
